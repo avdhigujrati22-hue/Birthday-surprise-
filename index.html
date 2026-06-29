@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Favorite Human! 🎂</title>
+    <style>
+        :root {
+            --bg-color: #fff5f5;
+            --card-bg: #ffffff;
+            --primary-color: #ff6b6b;
+            --text-color: #4a4a4a;
+            --accent-color: #f06292;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.1);
+            box-sizing: border-box;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .question-block {
+            text-align: left;
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #fff9f9;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #ffe3e3;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary-color);
+            background-color: #fff0f0;
+        }
+
+        /* Hide default radio but style the label when checked */
+        input[type="radio"] {
+            margin-right: 12px;
+            accent-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .action-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .action-btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        #surprise-section {
+            display: none;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .message-box {
+            background: #fff0f5;
+            border: 2px dashed var(--accent-color);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- QUIZ SECTION -->
+    <div class="container" id="quiz-section">
+        <h1>✨ The Birthday Quiz ✨</h1>
+        <p class="subtitle">Answer honestly to unlock your real birthday gift...</p>
+        
+        <form id="birthdayForm">
+            
+            <!-- Question 1 -->
+            <div class="question-block">
+                <div class="question-text">1. If we were stuck on a desert island, who is getting eaten first?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="A" required>
+                        <span>Me (obviously, I have no survival skills)</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q1" value="B">
+                        <span>You (sacrifices must be made for the greater good)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-block">
+                <div class="question-text">2. What is our ultimate comfort food as a couple?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="A" required>
+                        <span>Late-night greasy pizza 🍕</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="B">
+                        <span>Tacos that fall apart on the first bite 🌮</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q2" value="C">
+                        <span>Whatever we can order in 5 minutes because we are hangry</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-block">
+                <div class="question-text">3. What is my actual relationship superpower?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="A" required>
+                        <span>Giving the absolute best, battery-recharging hugs</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="B">
+                        <span>Finding the keys/wallet you literally lost 2 minutes ago</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q3" value="C">
+                        <span>Successfully picking the worst possible movies for us to watch</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-block">
+                <div class="question-text">4. Who is actually the boss of this relationship?</div>
+                <div class="options-group">
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="A" required>
+                        <span>You (but I let you think it's me)</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="q4" value="B">
+                        <span>Me (and we both know it)</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="action-btn">Unlock My Birthday Surprise 🎁</button>
+        </form>
+    </div>
+
+    <!-- SURPRISE SECTION (Hidden by default) -->
+    <div class="container" id="surprise-section">
+        <h1>🥳 Happy Birthday, Handsome! ❤️</h1>
+        <p>Your answers have been processed by my heart, and you passed with flying colors.</p>
+        
+        <div class="message-box">
+            <h3>Your Official Birthday Coupons unlocked:</h3>
+            <p>🎟️ <strong>Coupon #1:</strong> Valid for 1 Free Back Massage (No time limit)</p>
+            <p>🎟️ <strong>Coupon #2:</strong> Good for choosing the movie next time without any complaints from me.</p>
+            <p>🎟️ <strong>Coupon #3:</strong> One free homemade dinner of your choice.</p>
+            <br>
+            <p><em>Thank you for being my favorite person to laugh with, complain to, and love. I hope your day is as amazing as you are!</em></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('birthdayForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Stop page refresh
+            
+            // Hide quiz, show surprise
+            document.getElementById('quiz-section').style.display = 'none';
+            
+            const surprise = document.getElementById('surprise-section');
+            surprise.style.display = 'block';
+            
+            // Optional: Scroll back to the top seamlessly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
